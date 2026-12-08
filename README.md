@@ -72,6 +72,32 @@ tool to use:
   review. After you merge it, run it again: Trent scans the merged code, reports
   which fixes it now counts as done, and carries on with the rest.
 
+## When your agent asks Trent for a review
+
+Your coding agent decides when to send its own work to `security_advisor`. Trent
+tells it to do so when a plan it is about to present, or a change it is about to
+write, makes a security decision, such as how users sign in or where a secret is
+kept, and to leave out changes with no bearing on security. Each review sends
+that plan or diff to Trent, as "What the plugin sends, and where" describes.
+
+That guidance comes from Trent itself, with no rule in `AGENTS.md` or
+`CLAUDE.md`. We tested it on a small web service with the plugin installed,
+running each of 12 security tasks and 6 harmless edits three times:
+
+- **Codex** asked for a review on all 36 security runs and none of the 18
+  harmless ones. In a larger test of seven runs each, it asked on all 84
+  security runs and none of the 42 harmless ones. Adding a repository rule
+  changed none of that, except that Codex then asked for a review even after
+  the user said to skip it. Codex needs no rule.
+- **Claude Code** asked on 34 of 36 security runs and none of the 18 harmless
+  ones, mostly once the change was written rather than before its first edit.
+  We have not measured what a repository rule adds with this release.
+
+To skip a review, say so: "skip the security review for this change". In our
+tests without a repository rule, both agents honoured that every time. The
+agent keeps every other Trent tool. To stop using Trent altogether, turn the
+plugin off in your agent's plugin settings.
+
 ## Verifying where a release came from
 
 Each release is one commit, and its message carries the revision it was built
