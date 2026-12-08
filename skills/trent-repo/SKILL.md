@@ -49,9 +49,7 @@ Use the matched project and route on what the user asked. The common cases:
 - start a scan → `trigger_analysis`
 
 `trent-threats` has the full intent-to-tool map, and the rules for presenting
-each kind of result. Approving a paused scan phase is the user's call:
-present, ask, end your turn, and call `approve_scan_phase` only once they have
-replied.
+each kind of result.
 
 ## Step 4: Lead with what you resolved
 
