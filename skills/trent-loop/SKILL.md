@@ -81,17 +81,12 @@ once per merge, and never for a branch.
    - Otherwise the merge is newer than the latest scan. Start one scan with
      `trigger_analysis`, without pinning a commit: Trent then scans the
      project's branch as it stands, which holds the merge. Follow it with
-     `get_scan_status`, as its description says, until it completes, fails or
-     pauses for the user's review.
+     `get_scan_status`, as its description says, until it completes or fails.
 3. Once a completed scan covers the merge, call `review_plan`, which lists every control with
    its status, and report which of the merged pull request's controls are now
    done and which are still open. The posture is a summary and cannot say which.
 4. If the scan fails, report the failure with the guidance the status reply
    carries, and **stop**. Make no branch, no commit and no advisor call.
-5. If the scan pauses for the user's review of a phase, **stop** too. Do not
-   approve it: that is the user's decision. Say the scan waits for their review,
-   in the dashboard or by asking you to approve it, and that the next run carries
-   on once it completes.
 
 ## Step 3: Fetch the controls once
 
@@ -101,7 +96,10 @@ plan is ready yet, report its message and stop; do not start a scan of your
 own.
 
 Keep the controls Trent marks as fixable in code, and drop any that an open
-pull request from Step 2's list already answers. If none are left (all are
+pull request from Step 2's list already answers. The task set already leaves
+out controls Trent's remote agent is fixing (`controls_with_open_fix`); never
+work on those. When the agent is fixing every open control, say so and stop.
+If none are left (all are
 done, already in an open pull request, or every open one needs a person rather
 than code), say so and stop: no branch, no commit, no pull request.
 
